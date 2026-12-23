@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gerar-tema.mjs — estilo Signature (Souza Tech, MIT). Sem dependências: Node 18+.
+// gerar-tema.mjs — estilo Signature (Souza Tech, Nelson Filho, MIT). Sem dependências: Node 18+.
 // Recebe as cores da marca e escreve o tema.css com os tokens --m-* (claro e escuro), com contraste AA garantido:
 // texto >= 4,5:1 em todas as superfícies e texto branco legível no botão (se a cor for clara demais, só o tom do botão escurece).
 //   node gerar-tema.mjs "#C8A24A" "#0B0B0D" "#F4F1EA" > tema.css      (principal, fundo, texto)

@@ -1,5 +1,5 @@
-/* forma.css — a FORMA do estilo Signature: cartões arredondados, menu lateral solto, pílulas, sombras, tipografia.
-   Derivada do estilo de Matheus Mongarde (ZapFlow OS, MIT): https://github.com/matheusmongarde/zapflow
+/* forma.css — a FORMA do estilo Signature (Souza Tech, Nelson Filho, MIT): cartões arredondados, menu lateral solto, pílulas, sombras, tipografia.
+   Aviso de terceiro: a forma inicial partiu do ZapFlow OS, de Matheus Mongarde (MIT): https://github.com/matheusmongarde/zapflow
    Licença dele em LICENSE-ZapFlow.txt (mantenha este aviso ao copiar). Ícones: Lucide (ISC, LICENSE-lucide.txt).
    Não tem cor de marca: usa só as variáveis --m-* do tema.css (gere o seu com assets/gerar-tema.mjs).
    Ordem: tema.css, forma.css, signature.css, pecas.css, numeros.css. Tema escuro: data-theme="dark" no <html>. */

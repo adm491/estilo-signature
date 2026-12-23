@@ -2,7 +2,7 @@
 
 Skill para Claude Code, Codex e outras IAs que aplica em qualquer sistema o estilo **Signature**, da Souza Tech: o painel veste as cores da marca de quem usa, com contraste garantido por conta, títulos em serifa e um número que manda em cada tela.
 
-**A forma das telas deriva do estilo de [Matheus Mongarde](https://github.com/matheusmongarde)** no [ZapFlow OS](https://github.com/matheusmongarde/zapflow), organizado como skill em [estilo-mongarde](https://github.com/xCONEx/estilo-mongarde). O Signature é uma camada por cima. Licença MIT (veja `LICENSE`).
+**Estilo e licença da Souza Tech (Nelson Filho).** Licença MIT: veja `LICENSE`.
 
 ## Instalar
 
@@ -83,10 +83,8 @@ node skill/estilo-signature/assets/gerar-tema.mjs "#2f9e44" > tema.css
 - `references/`: padrões de composição, índice de classes e mapa de ícones.
 - `exemplos/`: início, números, clientes, formulário e entrar. Abra no navegador; o botão de sol e lua alterna claro e escuro. **Negócio, pessoas e números são fictícios.**
 
-## Créditos e uso
+## Licença
 
-- Estilo Signature: Souza Tech, MIT.
-- Forma (cartões, menu solto, pílulas, sombras): estilo de Matheus Mongarde, ZapFlow OS, MIT (`LICENSE-ZapFlow.txt`).
-- Ícones: Lucide, ISC (`LICENSE-lucide.txt`).
+Estilo Signature: Souza Tech (Nelson Filho), licença MIT (`LICENSE`).
 
-Mantenha os avisos de licença ao copiar o CSS. Não use o nome nem o logo da Souza Tech ou do ZapFlow no seu produto.
+O Signature foi desenvolvido a partir do estilo do ZapFlow OS, de Matheus Mongarde, e usa os ícones do Lucide. Os avisos que essas licenças pedem estão em `skill/estilo-signature/AVISOS-DE-TERCEIROS.md`; mantenha-os ao copiar o CSS. Não use o nome nem o logo da Souza Tech no seu produto.

@@ -1,12 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Souza Tech (estilo Signature)
-
-A forma das telas (assets/css/forma.css e o menu de assets/casca.js) deriva do
-estilo de Matheus Mongarde no ZapFlow OS, Copyright (c) 2026 Matheus Mongarde,
-licença MIT: veja LICENSE-ZapFlow.txt.
-Os ícones são do projeto Lucide, licença ISC: veja
-LICENSE-lucide.txt.
+Copyright (c) 2026 Souza Tech (Nelson Filho)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

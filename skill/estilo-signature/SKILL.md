@@ -5,7 +5,7 @@ description: Aplica o estilo Signature, da Souza Tech, em qualquer interface - p
 
 # Estilo Signature
 
-> Estilo da **Souza Tech** (licença MIT). A forma das telas deriva do estilo de **Matheus Mongarde** no [ZapFlow OS](https://github.com/matheusmongarde/zapflow) (MIT): o crédito da forma é dele. Ícones: Lucide (ISC).
+> Estilo e licença da **Souza Tech (Nelson Filho)**, MIT. Avisos de terceiros em `AVISOS-DE-TERCEIROS.md`.
 
 ## Atualização
 
@@ -36,7 +36,7 @@ node assets/gerar-tema.mjs "#C8A24A" "#0B0B0D" "#F4F1EA" > tema.css   # principa
 <script src="icones.js"></script><script src="menu.js"></script><script src="casca.js"></script>
 ```
 
-Copie os arquivos de `assets/` **mantendo os comentários de crédito e os três arquivos de licença** (condição da MIT e da ISC). A ordem dos CSS importa. Tema escuro: `data-theme="dark"` no `<html>`; se o fundo da marca for escuro, o gerador avisa que o escuro é o padrão. Em React ou Tailwind, importe os mesmos CSS depois do preflight e leve os tokens `--m-*` para o tema.
+Copie os arquivos de `assets/` **mantendo os comentários do topo de cada arquivo, o `LICENSE.txt` e os avisos de terceiros**. A ordem dos CSS importa. Tema escuro: `data-theme="dark"` no `<html>`; se o fundo da marca for escuro, o gerador avisa que o escuro é o padrão. Em React ou Tailwind, importe os mesmos CSS depois do preflight e leve os tokens `--m-*` para o tema.
 
 Títulos usam Playfair Display quando a fonte está disponível (carregue você, por exemplo `@fontsource/playfair-display`); sem ela cai em Georgia. O texto usa Plus Jakarta Sans, com a fonte do sistema de reserva. O pacote não baixa fonte de fora.
 
@@ -73,5 +73,5 @@ Títulos usam Playfair Display quando a fonte está disponível (carregue você,
 - Compare sua tela lado a lado com o exemplo mais parecido (screenshot, se der).
 - Confira claro, escuro, 375px de largura e computador largo. Nada pode rolar para o lado.
 - Troque a cor da marca por outra bem diferente (uma clara, uma escura) e veja se o texto continua legível.
-- Não use o nome nem o logo da Souza Tech ou do ZapFlow no produto de destino.
-- Informe na entrega: estilo Signature (Souza Tech, MIT), forma derivada do estilo de Matheus Mongarde (ZapFlow OS, MIT), ícones Lucide (ISC).
+- Não use o nome nem o logo da Souza Tech no produto de destino.
+- Informe na entrega: estilo Signature, da Souza Tech (MIT).

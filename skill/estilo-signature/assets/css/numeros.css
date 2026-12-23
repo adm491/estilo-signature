@@ -1,4 +1,4 @@
-/* numeros.css — peças da tela de números do dono no estilo Signature (Souza Tech, MIT). Tudo preso em .sg.
+/* numeros.css — peças da tela de números do dono no estilo Signature (Souza Tech, Nelson Filho, MIT). Tudo preso em .sg.
    Regra do estilo: UM número manda na tela (.sg-heroi + .sg-giga); o resto é apoio. Nunca invente número: sem dado, mostre "sem dados" (.sg-vazio).
    Cores só pelas variáveis --m-* do tema.css. */
 .sg { --sg-serifa: var(--m-serifa, 'Playfair Display', Georgia, serif); --sg-suave: color-mix(in srgb, var(--m-acento) 14%, transparent); --sg-fio: color-mix(in srgb, var(--m-acento) 30%, var(--m-linha));
