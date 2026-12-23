@@ -1,0 +1,20 @@
+/* signature.css — estilo Signature, da Souza Tech (MIT). Camada que vem DEPOIS do forma.css e só troca a aparência:
+   título em serifa, fio e brilho na cor da marca, item ativo em degradê, foco bem visível.
+   Sem cor fixa: tudo sai das variáveis --m-* do tema.css. Sem fonte de fora: Playfair Display se estiver no aparelho
+   (ou carregada por você); senão Georgia. Tirar este arquivo volta à forma pura. */
+:root {
+  --m-serifa: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sg-brilho: color-mix(in srgb, var(--m-acento) 14%, transparent);
+  --sg-fio: color-mix(in srgb, var(--m-acento) 28%, var(--m-linha));
+}
+body { background: radial-gradient(60% 38% at 22% 0%, var(--sg-brilho), transparent 70%), var(--m-fundo); }
+:focus-visible { outline: 3px solid var(--m-acento); outline-offset: 3px; }
+/* títulos em serifa; números ficam na letra normal (na Georgia os algarismos sobem e descem e atrapalham a leitura) */
+.topo h1, .m-ola, .m-inicio .topo h1 { font-family: var(--m-serifa); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+/* cartões com fio da cor da marca */
+.cartao, .m-atalho, .m-conteudo > section { border: 1px solid var(--sg-fio); }
+/* item ativo do menu e abas: cor de ação da marca em degradê suave */
+.m-item[aria-current='page'], .m-abas a[aria-current='page'] { background: linear-gradient(180deg, color-mix(in srgb, var(--m-acao) 88%, #fff), var(--m-acao)); box-shadow: 0 6px 20px var(--sg-brilho); }
+/* botão principal com relevo leve */
+button:not([disabled]).principal, .btn-principal, [data-principal] { box-shadow: 0 6px 22px var(--sg-brilho); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

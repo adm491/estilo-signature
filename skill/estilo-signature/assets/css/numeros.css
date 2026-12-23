@@ -1,0 +1,51 @@
+/* numeros.css — peças da tela de números do dono no estilo Signature (Souza Tech, MIT). Tudo preso em .sg.
+   Regra do estilo: UM número manda na tela (.sg-heroi + .sg-giga); o resto é apoio. Nunca invente número: sem dado, mostre "sem dados" (.sg-vazio).
+   Cores só pelas variáveis --m-* do tema.css. */
+.sg { --sg-serifa: var(--m-serifa, 'Playfair Display', Georgia, serif); --sg-suave: color-mix(in srgb, var(--m-acento) 14%, transparent); --sg-fio: color-mix(in srgb, var(--m-acento) 30%, var(--m-linha));
+  color: var(--m-tinta-1); font-variant-numeric: lining-nums tabular-nums; }
+.sg * { box-sizing: border-box; }
+.sg-pulso { font-size: 16px; color: var(--m-tinta-2); margin: 0 0 14px; max-width: 62ch; line-height: 1.45; } .sg-pulso b { color: var(--m-tinta-1); }
+.sg-card { background: var(--m-superficie); border: 1px solid var(--m-linha); border-radius: 20px; padding: 16px; box-shadow: var(--m-sombra-card); }
+.sg-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--m-tinta-2); letter-spacing: 0; }
+.sg-heroi { padding: 20px 18px 14px; border-color: var(--sg-fio); background: linear-gradient(180deg, var(--m-acao-suave), var(--m-superficie) 55%); }
+.sg-rot { color: var(--m-acento); font-weight: 800; font-size: 15px; }
+.sg-giga { font-weight: 800; letter-spacing: -.02em; font-size: clamp(44px, 12vw, 72px); line-height: 1; margin: 6px 0 10px; } .sg-giga.menor { font-size: 40px; }
+.sg-lin { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--m-tinta-2); font-size: 15px; } .sg-lin b { color: var(--m-tinta-1); }
+.sg-chip { display: inline-flex; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; background: var(--m-ok-suave); color: var(--m-ok); } .sg-chip.v { background: var(--m-erro-suave); color: var(--m-erro); }
+.sg-proj { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--m-acao-suave); font-size: 15px; }
+.sg-graf { width: 100%; height: 140px; display: block; margin-top: 10px; }
+.sg-graf path { fill: none; vector-effect: non-scaling-stroke; } .sg-graf .area { fill: var(--sg-suave); } .sg-graf .mes { stroke: var(--m-acento); stroke-width: 3; stroke-linejoin: round; }
+.sg-graf .ant { stroke: var(--m-tinta-3); stroke-width: 2; stroke-dasharray: 5 5; } .sg-graf .proj { stroke: var(--m-acento); stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sg-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--m-tinta-2); margin-top: 8px; }
+.sg-leg i { display: inline-block; width: 18px; border-top: 3px solid var(--m-acento); vertical-align: middle; margin-right: 6px; } .sg-leg i.t { border-top: 2px dashed var(--m-tinta-3); } .sg-leg i.p { border-top: 2px dotted var(--m-acento); }
+.sg-leg i.q { width: 10px; height: 10px; border: 0; border-radius: 3px; background: var(--m-acento); } .sg-leg i.q.c { background: var(--m-tinta-3); } .sg-leg i.q.s { background: var(--m-tinta-1); }   /* "sai" em tinta, não em vermelho: com marca rosa ou vermelha as duas cores se confundiam */
+.sg-sec { margin-top: 22px; } .sg-sec > h2 { font-size: 17px; font-weight: 800; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; }
+.sg-ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--m-acento); box-shadow: 0 0 0 4px var(--sg-suave); }
+.sg-agora { display: grid; gap: 12px; }
+.sg-ag { padding: 16px; border-radius: 20px; background: var(--m-superficie); border: 1px solid var(--m-linha); display: grid; gap: 8px; align-content: start; box-shadow: var(--m-sombra-card); }
+.sg-ag .t { font-weight: 800; font-size: 15px; color: var(--m-acento); } .sg-ag .v { font-size: 24px; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; } .sg-ag p { margin: 0; color: var(--m-tinta-2); font-size: 15px; }
+.sg-ag.erro .t { color: var(--m-erro); } .sg-ag.alerta .t { color: var(--m-alerta); } .sg-ag.ok .t { color: var(--m-ok); }
+.sg-bt { min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; justify-self: start; border: 1.5px solid var(--m-linha-forte); color: var(--m-tinta-1); background: transparent; text-decoration: none; }
+.sg-bt.cheio { background: var(--m-acao); color: var(--m-acao-texto); border-color: transparent; }
+.sg-apoio { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .sg-apoio .sg-card { padding: 14px; }
+.sg-n { font-size: clamp(17px, 4.9vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; } .sg-s { font-size: 14px; color: var(--m-tinta-2); margin: 2px 0 0; } .sg-s b { color: var(--m-tinta-1); }
+.sg-bar { display: flex; height: 14px; border-radius: 8px; overflow: hidden; margin: 12px 0 2px; gap: 2px; } .sg-bar span { display: block; height: 100%; min-width: 0; }
+.sg-bar .f { background: var(--m-acento); } .sg-bar .c { background: var(--m-tinta-3); } .sg-bar .d { background: var(--m-tinta-1); }
+.sg-or .r { display: grid; gap: 6px; margin: 12px 0; } .sg-or .r > div:first-child { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.sg-tr { height: 10px; border-radius: 6px; background: var(--m-rebaixo); overflow: hidden; } .sg-tr span { display: block; height: 100%; border-radius: 6px; background: var(--m-acento); }
+.sg-mapa { display: grid; grid-template-columns: 34px repeat(7, 1fr); gap: 4px; margin-top: 10px; font-size: 12px; color: var(--m-tinta-2); }
+.sg-mapa .h { display: grid; place-items: center; height: 28px; } .sg-mapa .d { text-align: center; font-weight: 700; }
+.sg-mapa .c { height: 28px; border-radius: 8px; background: var(--m-acento); opacity: var(--o); } .sg-mapa .c.z { background: transparent; border: 1.5px dashed var(--m-linha-forte); opacity: 1; }
+.sg-dica { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--m-rebaixo); font-size: 15px; }
+.sg-li { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--m-linha); } .sg-li:first-of-type { border-top: 0; }
+.sg-av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--m-acao-suave); color: var(--m-tinta-1); }
+.sg-li .n { font-weight: 800; } .sg-li .s { font-size: 14px; color: var(--m-tinta-2); }
+.sg-14 { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 14px; text-align: center; font-size: 12px; color: var(--m-tinta-2); }
+.sg-14 .bs { height: 72px; display: flex; gap: 2px; align-items: flex-end; justify-content: center; border-bottom: 2px solid var(--sg-fio); }
+.sg-14 .bs i { display: block; width: 42%; max-width: 12px; min-height: 0; border-radius: 4px 4px 0 0; background: var(--m-acento); } .sg-14 .bs i.p { background: var(--m-tinta-1); }
+.sg-14 b { display: block; color: var(--m-tinta-1); margin-top: 4px; } .sg-14 small { font-size: 10px; }
+.sg-vazio { color: var(--m-tinta-2); font-size: 15px; padding: 6px 0; margin: 0; }
+.sg-nota { font-size: 12.5px; color: var(--m-tinta-2); text-align: center; margin: 20px 0 0; }
+.sg-2 > .sg-card + .sg-card { margin-top: 14px; }
+@media (min-width: 760px) { .sg-agora { grid-template-columns: repeat(3, 1fr); } .sg-apoio { grid-template-columns: repeat(4, 1fr); } .sg-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; } .sg-2 > .sg-card + .sg-card { margin-top: 0; } }
+.sg-2 > :only-child { grid-column: 1 / -1; } .sg-graf .area { stroke: none; }

@@ -1,0 +1,35 @@
+/* pecas.css — peças de tela do estilo Signature (Souza Tech, MIT): tabela, etiquetas de estado, formulário, faixa de aviso,
+   janela e estado vazio. Vem depois do signature.css. Cores só pelas variáveis --m-* do tema.css. */
+.sg-tabela { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: lining-nums tabular-nums; }
+.sg-tabela th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--m-tinta-3); padding: 0 12px 10px; border-bottom: 1px solid var(--m-linha-forte); white-space: nowrap; }
+.sg-tabela td { padding: 13px 12px; border-bottom: 1px solid var(--m-linha); vertical-align: middle; }
+.sg-tabela tr:last-child td { border-bottom: 0; }
+.sg-tabela tbody tr:hover td { background: var(--m-hover); }
+.sg-tabela .num { text-align: right; white-space: nowrap; }
+.sg-rola { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+
+.sg-etq { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--m-rebaixo); color: var(--m-tinta-2); white-space: nowrap; }
+.sg-etq.ok { background: var(--m-ok-suave); color: var(--m-ok); } .sg-etq.alerta { background: var(--m-alerta-suave); color: var(--m-alerta); }
+.sg-etq.erro { background: var(--m-erro-suave); color: var(--m-erro); } .sg-etq.info { background: var(--m-info-suave); color: var(--m-info); }
+
+.sg-campos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sg-campo { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--m-tinta-2); }
+.sg-campo :is(input, select, textarea) { min-height: 48px; padding: 0 14px; font-size: 16px; font-weight: 400; width: 100%; }
+.sg-campo textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
+.sg-campo.largo { grid-column: 1 / -1; }
+.sg-campo small { font-weight: 400; color: var(--m-tinta-3); }
+.sg-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sg-acoes :is(.botao, button) { min-height: 48px; padding: 0 22px; font-size: 15px; }
+
+.sg-faixa { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--m-info-suave); color: var(--m-tinta-1); font-size: 14.5px; }
+.sg-faixa.ok { background: var(--m-ok-suave); } .sg-faixa.alerta { background: var(--m-alerta-suave); } .sg-faixa.erro { background: var(--m-erro-suave); }
+.sg-faixa .m-i { margin-top: 2px; }
+
+.sg-vazio { text-align: center; padding: 34px 16px; color: var(--m-tinta-2); border: 1.5px dashed var(--m-linha-forte); border-radius: 18px; }
+
+/* janela: fecha só no X (não fecha clicando fora) */
+.sg-veu { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: var(--m-veu); }
+.sg-janela { position: relative; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; padding: 24px 24px 20px; background: var(--m-superficie); color: var(--m-tinta-1); border: 1px solid var(--sg-fio, var(--m-linha)); border-radius: var(--m-raio-painel); box-shadow: var(--m-sombra-flutuante); }
+.sg-janela h2 { margin: 0 44px 10px 0; font-family: var(--m-serifa, Georgia, serif); font-size: 22px; font-weight: 700; }
+.sg-janela-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--m-linha); background: var(--m-superficie); color: var(--m-tinta-1); cursor: pointer; }
+.sg-janela-x:hover { background: var(--m-hover); }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clientes · estilo Signature (exemplo)</title>
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="../skill/estilo-signature/assets/css/forma.css">
+<link rel="stylesheet" href="../skill/estilo-signature/assets/css/signature.css">
+<link rel="stylesheet" href="../skill/estilo-signature/assets/css/pecas.css">
+<link rel="stylesheet" href="../skill/estilo-signature/assets/css/numeros.css">
+<script src="../skill/estilo-signature/assets/icones.js"></script>
+<script src="menu.js"></script>
+<script src="../skill/estilo-signature/assets/casca.js"></script>
+</head>
+<body>
+<header class="topo"><h1>Clientes</h1><span style="flex:1"></span><a class="botao" href="formulario.html" style="display:inline-flex;align-items:center">Nova cliente</a></header>
+<main class="m-conteudo">
+  <section>
+    <label class="sg-campo" style="max-width:420px;margin-bottom:16px">Buscar<input type="search" placeholder="Nome ou telefone"></label>
+    <div class="sg-rola"><table class="sg-tabela">
+      <thead><tr><th>Cliente</th><th>Telefone</th><th>Situação</th><th class="num">A receber</th></tr></thead>
+      <tbody><tr><td><b>Beatriz Campos</b></td><td>(11) 90000-0101</td><td><span class="sg-etq ok">Em dia</span></td><td class="num">R$ 1.840,00</td></tr><tr><td><b>Rafael Lima</b></td><td>(11) 90000-0102</td><td><span class="sg-etq alerta">Parcela vence sexta</span></td><td class="num">R$ 320,00</td></tr><tr><td><b>Helena Torres</b></td><td>(11) 90000-0103</td><td><span class="sg-etq erro">Atrasada 12 dias</span></td><td class="num">R$ 480,00</td></tr><tr><td><b>Otávio Reis</b></td><td>(11) 90000-0104</td><td><span class="sg-etq ok">Em dia</span></td><td class="num">—</td></tr><tr><td><b>Lívia Prado</b></td><td>(11) 90000-0105</td><td><span class="sg-etq info">Cliente nova</span></td><td class="num">—</td></tr></tbody>
+    </table></div>
+  </section>
+  <section><div class="sg-vazio">Nenhuma cliente com condicional aberto.</div></section>
+</main>
+<p class="selo" style="margin:0 0 24px">Tela de exemplo do estilo Signature. Negócio, pessoas e números fictícios.</p>
+</body>
+</html>
