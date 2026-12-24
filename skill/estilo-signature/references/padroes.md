@@ -20,13 +20,32 @@ O `casca.js` monta o menu lateral sozinho a partir de `window.SG_MENU` e põe o 
 ## Menu
 
 ```js
-window.SG_MENU = { nome: 'Nome do negócio', curto: 'NN', logo: '/logo.png', padrao: 'light',
-  grupos: [{ titulo: 'Dia a dia', itens: [{ rotulo: 'Vender', href: '/vender.html', icone: 'shopping-cart' }] }] };
+window.SG_MENU = { nome: 'Nome do negócio', curto: 'NN', sobre: 'Gestão', logo: '/logo.png', padrao: 'light',
+  usuario: { nome: 'Marina', papel: 'Dona · Nome do negócio' }, sair: '/sair',
+  grupos: [{ titulo: 'Meu trabalho', itens: [{ rotulo: 'Clientes', href: '/clientes.html', icone: 'users-round', conta: 11 },
+    { rotulo: 'Cobranças', href: '/cobrancas.html', icone: 'circle-dollar-sign', conta: 2, alerta: true }] }] };
 ```
+
+`conta` põe o número à direita do item (`alerta: true` em vermelho, para o que pede ação). `usuario` vira o cartão no pé do menu. Com `<header class="topo">` na página, o `casca.js` monta a barra de cima: data em pílula, chave de claro e escuro e Sair (`barra: false` tira).
 
 Poucos grupos (2 a 4) com nomes de gente, não de programador. O que a pessoa usa todo dia vem primeiro. Nada importante escondido em submenu: se a tela existe, tem atalho à vista.
 
-## Início
+## Primeira tela ("Minha mesa")
+
+É a tela do painel da Souza Tech e a referência do estilo. Copie a marcação de `exemplos/inicio.html`. Tudo dentro de `<div class="sg sg-mesa">`, nesta ordem:
+
+1. `.sg-mesa-topo`: a saudação (`.m-ola` com `h1` "Boa noite, `<span>`Nome`</span>`" e a data em `p`) e, ao lado, o cartão `.sg-primeiro` ("**Agora** o que pede você primeiro") com um item `.sg-att` e o botão `.sg-bt.cheio`.
+2. `.sg-card.sg-heroi`: rótulo `.sg-rot`, O número `.sg-giga`, uma linha `.sg-sub` (use `.ruim` no que está em atraso) e o fio dos próximos 14 dias: `.sg-fio-t` (título e total) e `.sg-fio` com um `span.d` por dia (tamanho pelo valor; `.v` = nada vence; `.h` = hoje) e um `span.e` com o dia embaixo.
+3. `.sg-paineis`: 4 painéis `a.sg-pnl`, cada um com `.sg-pnl-tit` (ícone em círculo, nome, seta), `.sg-pnl-num` (número em serifa com `small` de apoio) e UM gráfico: meia-lua `.sg-semi`, colunas `.sg-colunas` (`.sg-col`, `.hoje`, `.pico`) ou pílula `.sg-pil`. Legenda em `.sg-legp`.
+4. `.sg-grade2`: à esquerda `.sg-sech` ("Precisa da sua atenção" com `.sg-conta`) e a lista de `.sg-att`; à direita um `.sg-linha-card`.
+
+Nos gráficos, o arco é um `path` ou `rect` com `pathLength="100"` e `stroke-dasharray="P 100"` (P = porcentagem), pintado com um `linearGradient` de `--m-graf-a` a `--m-graf-b`. Cada degradê precisa de um `id` próprio na página.
+
+## Clientes (lista em cartões)
+
+`exemplos/clientes.html`: `.sg-kpis` com 4 `.sg-kpi` (ícone em círculo, rótulo `.l`, número `.n`, apoio `.d`; `.marca` no primeiro, `.erro`/`.alerta`/`.ok` pintam o número), título `.sg-titulo`, busca `.sg-busca`, filtros `.sg-chips` (`aria-pressed="true"` no escolhido) e a grade `.sg-clis` de `article.sg-cli`: topo `.sg-cli-top` com `.sg-avt` e `.sg-etq`, dados em `dl.sg-cli-info`, aviso `.sg-cli-aviso` e ações `.sg-cli-acoes` (`.sg-bt.cheio` só no urgente, `.contorno` nos outros, `.neutro` para abrir).
+
+## Início com atalhos
 
 `<body class="m-inicio">`, saudação grande (`.m-ola` com `.m-data`, `h1`, `.m-sub`) e a grade de atalhos (`.m-atalhos` > `a.m-atalho` com `.m-ico`, `b` e `.m-seta`). O primeiro atalho sai preenchido na cor de ação: ponha ali a ação mais usada.
 

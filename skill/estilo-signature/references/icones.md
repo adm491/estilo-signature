@@ -1,6 +1,6 @@
 # Ícones
 
-Todos do [Lucide](https://lucide.dev) (licença ISC, `LICENSE-lucide.txt`). O pacote traz os 40 abaixo em `assets/icones/*.svg` e juntos em `assets/icones.js` (`window.SG_ICONES`). Precisa de outro? Pegue no Lucide com o mesmo traço; não misture com outra família.
+Todos do [Lucide](https://lucide.dev) (licença ISC, `LICENSE-lucide.txt`). O pacote traz os 47 abaixo em `assets/icones/*.svg` e juntos em `assets/icones.js` (`window.SG_ICONES`). Precisa de outro? Pegue no Lucide com o mesmo traço; não misture com outra família.
 
 ## Tamanhos
 
@@ -59,3 +59,5 @@ Todos do [Lucide](https://lucide.dev) (licença ISC, `LICENSE-lucide.txt`). O pa
 | `users-round` | clientes |
 | `wallet` | caixa |
 | `x` | fechar |
+
+Da primeira tela e da lista de clientes (1.1.0): `house` (Minha mesa), `zap` (conversas, WhatsApp), `circle-dollar-sign` (a receber), `clock` (vencimentos), `triangle-alert` (em atraso), `check` (confirmar), `chevron-right` (seta de painel e de linha).

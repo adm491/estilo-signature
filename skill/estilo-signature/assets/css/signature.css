@@ -1,20 +1,54 @@
 /* signature.css — estilo Signature, da Souza Tech (MIT). Camada que vem DEPOIS do forma.css e só troca a aparência:
-   título em serifa, fio e brilho na cor da marca, item ativo em degradê, foco bem visível.
-   Sem cor fixa: tudo sai das variáveis --m-* do tema.css. Sem fonte de fora: Playfair Display se estiver no aparelho
-   (ou carregada por você); senão Georgia. Tirar este arquivo volta à forma pura. */
+   saudação e números em serifa, ação em degradê na cor da marca com a letra que der para ler, cartões sem borda com
+   sombra larga, fio da marca só no número que manda. É o mesmo visual do painel da Souza Tech.
+   Sem cor fixa: tudo sai das variáveis --m-* do tema.css (gere com assets/gerar-tema.mjs).
+   Fontes: Plus Jakarta Sans (texto) e Playfair Display 600/700 (saudação e números). Carregue as duas no <head>;
+   sem elas o texto cai na letra do aparelho e os números em Times. Tirar este arquivo volta à forma pura. */
 :root {
   --m-serifa: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* números: sem Georgia (nela os algarismos sobem e descem e atrapalham a leitura) */
+  --m-serifa-num: 'Playfair Display', 'Times New Roman', Times, serif;
   --sg-brilho: color-mix(in srgb, var(--m-acento) 14%, transparent);
   --sg-fio: color-mix(in srgb, var(--m-acento) 28%, var(--m-linha));
+  --sg-degrade: linear-gradient(180deg, var(--m-acao-hi, color-mix(in srgb, var(--m-acao) 78%, #fff)), var(--m-acao));
 }
-body { background: radial-gradient(60% 38% at 22% 0%, var(--sg-brilho), transparent 70%), var(--m-fundo); }
+/* reservas para um tema.css antigo, sem estes tokens (peso zero: o tema.css sempre ganha) */
+:where(:root) { --m-mesa: var(--m-rebaixo); --m-graf-a: var(--m-acao); --m-graf-b: var(--m-acao-hi, var(--m-acao)); --m-graf-trilho: var(--m-rebaixo); }
+body { background: radial-gradient(60% 40% at 25% 0%, var(--sg-brilho), transparent 70%), var(--m-fundo); font-weight: 500; }
 :focus-visible { outline: 3px solid var(--m-acento); outline-offset: 3px; }
-/* títulos em serifa; números ficam na letra normal (na Georgia os algarismos sobem e descem e atrapalham a leitura) */
-.topo h1, .m-ola, .m-inicio .topo h1 { font-family: var(--m-serifa); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
-/* cartões com fio da cor da marca */
-.cartao, .m-atalho, .m-conteudo > section { border: 1px solid var(--sg-fio); }
-/* item ativo do menu e abas: cor de ação da marca em degradê suave */
-.m-item[aria-current='page'], .m-abas a[aria-current='page'] { background: linear-gradient(180deg, color-mix(in srgb, var(--m-acao) 88%, #fff), var(--m-acao)); box-shadow: 0 6px 20px var(--sg-brilho); }
-/* botão principal com relevo leve */
-button:not([disabled]).principal, .btn-principal, [data-principal] { box-shadow: 0 6px 22px var(--sg-brilho); }
+
+/* título da página leve, na letra normal; a serifa fica na saudação e nos números */
+.topo h1 { font-weight: 400; letter-spacing: -.03em; font-size: clamp(24px, 2.6vw, 30px); }
+.m-ola h1, .m-inicio .topo h1, .m-login h2 { font-family: var(--m-serifa); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.m-ola h1 span { color: var(--m-acento); }
+.sg .sg-giga, .sg .sg-n, .sg .sg-ag .v, .sg-pnl-num { font-family: var(--m-serifa-num); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+
+/* cartões: sem borda, sombra larga e fraca. O fio da cor da marca fica só no número que manda e na janela */
+.cartao, .m-atalho, .m-conteudo > section, .sg .sg-card, .sg .sg-ag { border-color: transparent; }
+.sg .sg-card.sg-heroi { border: 1px solid var(--sg-fio); background: linear-gradient(180deg, var(--m-rebaixo), var(--m-superficie)); }
+
+/* ação: degradê da marca com a letra do tema (escura no dourado, branca no azul) */
+.botao, button.principal, .m-login button, .sg-bt.cheio, .m-item[aria-current='page'], .m-abas a[aria-current], .m-atalho:first-child, .m-marca-sigla {
+  background: var(--sg-degrade); color: var(--m-acao-texto); border-color: transparent;
+}
+.botao, button.principal, .m-login button, .sg-bt.cheio { box-shadow: 0 6px 24px var(--sg-brilho); }
+.botao:hover, button.principal:hover, .m-login button:hover, .sg-bt.cheio:hover { background: var(--sg-degrade); filter: brightness(.96); }
+.m-item[aria-current='page'] { box-shadow: none; font-weight: 600; }
+.m-atalho:first-child .m-ico { background: color-mix(in srgb, currentColor 14%, transparent); }
+/* botão de contorno na cor da marca (o "Ficha" do painel) */
+.botao.contorno, .sg-bt.contorno { background: transparent; color: var(--m-acento); border: 1.5px solid var(--m-acao); box-shadow: none; }
+.botao.contorno:hover, .sg-bt.contorno:hover { background: var(--m-acao-suave); filter: none; }
+/* chave de claro e escuro: a bolinha escolhida é da cor do texto, como no painel */
+.m-tema { border-color: transparent; box-shadow: var(--m-sombra-card); padding: 3px; }
+.m-tema button { width: 34px; height: 34px; }
+.m-tema button.on { background: var(--m-tinta-1); color: var(--m-fundo); }
+
+/* menu: sem risco embaixo da marca, nome grande com o apoio miúdo embaixo, sombra no lugar da borda */
+.m-lateral { border-color: transparent; box-shadow: var(--m-sombra-card); padding: 20px 12px 12px; }
+.m-marca { border-bottom: 0; padding: 4px 10px 14px; margin-bottom: 0; }
+.m-marca-nome { display: flex; flex-direction: column-reverse; }
+.m-marca-nome b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.m-marca-nome small { font-size: 9.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.m-marca-sigla { font-weight: 800; }
+.m-item { min-height: 44px; color: var(--m-tinta-1); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,8 +1,12 @@
 /* casca.js — menu lateral solto, gaveta no celular e tema claro/escuro do estilo Signature (Souza Tech, MIT).
    Forma do menu derivada do estilo de Matheus Mongarde (ZapFlow OS, MIT; LICENSE-ZapFlow.txt). Ícones: Lucide (ISC).
    Só aparência: não chama servidor nenhum. Carregue no <head>, depois de icones.js e do seu menu:
-     window.SG_MENU = { nome: 'Minha Loja', curto: 'ML', logo: '/logo.png' (opcional), padrao: 'light' | 'dark',
-       grupos: [{ titulo: 'Dia a dia', itens: [{ rotulo: 'Vender', href: '/vender.html', icone: 'shopping-cart' }] }] };
+     window.SG_MENU = { nome: 'Minha Loja', curto: 'ML', sobre: 'Gestão', logo: '/logo.png' (opcional), padrao: 'light' | 'dark',
+       grupos: [{ titulo: 'Dia a dia', itens: [{ rotulo: 'Vender', href: '/vender.html', icone: 'shopping-cart', conta: 3, alerta: true }] }],
+       usuario: { nome: 'Marina', papel: 'Dona · Minha Loja' },   // cartão no pé do menu (opcional)
+       sair: '/sair',                                              // link do Sair, na barra de cima e no cartão (opcional)
+       barra: false };                                             // tira a data, a chave de tema e o Sair da barra de cima
+   conta = número à direita do item; alerta = em vermelho. A barra de cima só aparece se a página tiver <header class="topo">.
    <script src="casca.js" data-menu="nao"> = página sem menu (ex.: tela de entrar). */
 (function () {
   'use strict';
@@ -22,6 +26,16 @@
   function el(tag, cls, texto) { var x = document.createElement(tag); if (cls) x.className = cls; if (texto) x.textContent = texto; return x; }
   // o SVG vem do arquivo de ícones do pacote (nunca de dado digitado por usuário)
   function icone(nome) { var s = el('span'); s.innerHTML = IC[nome] || ''; return s.firstElementChild || document.createTextNode(''); }
+  // chave de claro e escuro (aparece no menu e na barra de cima; as duas andam juntas)
+  function chaveTema() {
+    var t = el('div', 'm-tema'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Tema');
+    [['dark', 'moon', 'Tema escuro'], ['light', 'sun', 'Tema claro']].forEach(function (x) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('data-tema', x[0]); b.setAttribute('aria-label', x[2]); b.title = x[2];
+      b.appendChild(icone(x[1])); b.addEventListener('click', function () { tema(x[0]); }); t.appendChild(b);
+    });
+    return t;
+  }
+  function dataCurta() { try { return new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: 'short' }).replace('.', ''); } catch (e) { return ''; } }
 
   function marcaAtual(nav) {
     var aqui = location.pathname.replace(/\/index\.html$/, '/'), hash = location.hash, links = nav.querySelectorAll('a.m-item'), melhor = null, nota = -1;
@@ -46,17 +60,22 @@
       if (g.titulo) nav.appendChild(el('p', 'm-grupo', g.titulo));
       (g.itens || []).forEach(function (it) {
         var a = el('a', 'm-item'); a.href = it.href; a.appendChild(icone(it.icone)); a.appendChild(el('span', '', it.rotulo));
+        if (it.conta != null && it.conta !== '') a.appendChild(el('em', 'm-cnt' + (it.alerta ? ' alerta' : ''), String(it.conta)));
         if (it.fora) { a.target = '_blank'; a.rel = 'noopener'; var f = icone('external-link'); if (f.classList) f.classList.add('m-fora'); a.appendChild(f); }
         nav.appendChild(a);
       });
     });
     lado.appendChild(nav);
-    var pe = el('div', 'm-pe'), t = el('div', 'm-tema'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Tema');
-    [['light', 'sun', 'Tema claro'], ['dark', 'moon', 'Tema escuro']].forEach(function (x) {
-      var b = el('button'); b.type = 'button'; b.setAttribute('data-tema', x[0]); b.setAttribute('aria-label', x[2]); b.title = x[2];
-      b.appendChild(icone(x[1])); b.addEventListener('click', function () { tema(x[0]); }); t.appendChild(b);
-    });
-    pe.appendChild(t); if (E.rodape) pe.appendChild(el('p', 'm-selo', E.rodape)); lado.appendChild(pe);
+    var pe = el('div', 'm-pe'), linhaTema = el('div', 'm-tema-linha');
+    linhaTema.appendChild(chaveTema()); linhaTema.appendChild(el('span', '', 'Aparência')); pe.appendChild(linhaTema);
+    if (E.usuario && E.usuario.nome) {
+      var u = el('div', 'm-usuario'), un = el('span', 'm-usuario-nome');
+      u.appendChild(el('span', 'm-usuario-av', String(E.usuario.nome).trim().slice(0, 1).toUpperCase()));
+      un.appendChild(el('b', '', E.usuario.nome)); if (E.usuario.papel) un.appendChild(el('small', '', E.usuario.papel)); u.appendChild(un);
+      if (E.sair) { var us = el('a'); us.href = E.sair; us.setAttribute('aria-label', 'Sair'); us.title = 'Sair'; us.appendChild(icone('log-out')); u.appendChild(us); }
+      pe.appendChild(u);
+    }
+    if (E.rodape) pe.appendChild(el('p', 'm-selo', E.rodape)); lado.appendChild(pe);
 
     var fundo = el('div', 'm-menu-fundo'), abrir = el('button', 'm-menu-abrir'); abrir.type = 'button'; abrir.setAttribute('aria-label', 'Abrir o menu');
     abrir.appendChild(icone('menu')); abrir.appendChild(el('span', '', 'Menu'));
@@ -67,6 +86,14 @@
     document.body.insertBefore(fundo, document.body.firstChild); document.body.insertBefore(lado, document.body.firstChild);
     var topo = document.querySelector('body > header.topo');
     if (topo) topo.insertBefore(abrir, topo.firstChild); else { abrir.classList.add('m-solto'); document.body.appendChild(abrir); }
+    // barra de cima como no painel: data em pílula, chave de claro e escuro e Sair
+    if (topo && E.barra !== false) {
+      var fim = el('div', 'm-topo-fim'), dc = E.data === false ? '' : (E.data || dataCurta());
+      if (dc) { var chip = el('span', 'm-chip-data'); chip.appendChild(icone('calendar-days')); chip.appendChild(document.createTextNode(dc)); fim.appendChild(chip); }
+      fim.appendChild(chaveTema());
+      if (E.sair) { var sx = el('a', 'm-sair-topo'); sx.href = E.sair; sx.appendChild(icone('log-out')); sx.appendChild(el('span', '', 'Sair')); fim.appendChild(sx); }
+      topo.classList.add('m-barra'); topo.appendChild(fim);
+    }
     document.body.classList.add('m-com-lateral'); marcaAtual(nav);
     window.addEventListener('hashchange', function () { marcaAtual(nav); });
   }

@@ -3,27 +3,52 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clientes · estilo Signature (exemplo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
 <link rel="stylesheet" href="tema.css">
 <link rel="stylesheet" href="../skill/estilo-signature/assets/css/forma.css">
 <link rel="stylesheet" href="../skill/estilo-signature/assets/css/signature.css">
 <link rel="stylesheet" href="../skill/estilo-signature/assets/css/pecas.css">
 <link rel="stylesheet" href="../skill/estilo-signature/assets/css/numeros.css">
+<link rel="stylesheet" href="../skill/estilo-signature/assets/css/mesa.css">
 <script src="../skill/estilo-signature/assets/icones.js"></script>
 <script src="menu.js"></script>
 <script src="../skill/estilo-signature/assets/casca.js"></script>
 </head>
 <body>
-<header class="topo"><h1>Clientes</h1><span style="flex:1"></span><a class="botao" href="formulario.html" style="display:inline-flex;align-items:center">Nova cliente</a></header>
-<main class="m-conteudo">
-  <section>
-    <label class="sg-campo" style="max-width:420px;margin-bottom:16px">Buscar<input type="search" placeholder="Nome ou telefone"></label>
-    <div class="sg-rola"><table class="sg-tabela">
-      <thead><tr><th>Cliente</th><th>Telefone</th><th>Situação</th><th class="num">A receber</th></tr></thead>
-      <tbody><tr><td><b>Beatriz Campos</b></td><td>(11) 90000-0101</td><td><span class="sg-etq ok">Em dia</span></td><td class="num">R$ 1.840,00</td></tr><tr><td><b>Rafael Lima</b></td><td>(11) 90000-0102</td><td><span class="sg-etq alerta">Parcela vence sexta</span></td><td class="num">R$ 320,00</td></tr><tr><td><b>Helena Torres</b></td><td>(11) 90000-0103</td><td><span class="sg-etq erro">Atrasada 12 dias</span></td><td class="num">R$ 480,00</td></tr><tr><td><b>Otávio Reis</b></td><td>(11) 90000-0104</td><td><span class="sg-etq ok">Em dia</span></td><td class="num">—</td></tr><tr><td><b>Lívia Prado</b></td><td>(11) 90000-0105</td><td><span class="sg-etq info">Cliente nova</span></td><td class="num">—</td></tr></tbody>
-    </table></div>
-  </section>
-  <section><div class="sg-vazio">Nenhuma cliente com condicional aberto.</div></section>
-</main>
+<header class="topo"><h1>Clientes</h1></header>
+<main class="m-conteudo"><div class="sg sg-mesa" style="background:none;padding:0">
+  <div class="sg-kpis">
+    <a class="sg-kpi marca" href="#"><i><span data-icone="circle-dollar-sign"></span></i><span class="l">A receber este mês</span><span class="n">R$ 6.180</span><span class="d">9 parcelas até o fim do mês</span></a>
+    <a class="sg-kpi erro" href="#"><i><span data-icone="triangle-alert"></span></i><span class="l">Em atraso</span><span class="n">2</span><span class="d">R$ 800 para cobrar</span></a>
+    <a class="sg-kpi" href="#"><i><span data-icone="clock"></span></i><span class="l">Vencem em 7 dias</span><span class="n">1</span><span class="d">R$ 280 a caminho</span></a>
+    <a class="sg-kpi ok" href="#"><i><span data-icone="circle-check"></span></i><span class="l">Em dia</span><span class="n">9</span><span class="d">9 clientes pagando</span></a>
+  </div>
+  <div class="sg-titulo"><h2>Todas as clientes</h2><p>Crediário e à vista juntos. Filtre por tipo ou por situação, ou busque pelo nome.</p></div>
+  <label class="sg-busca"><span data-icone="search"></span><input type="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome"></label>
+  <div class="sg-chips" role="group" aria-label="Tipo"><button type="button" aria-pressed="true">Todos os tipos</button><button type="button" aria-pressed="false">Crediário <b>8</b></button><button type="button" aria-pressed="false">À vista <b>3</b></button></div>
+  <div class="sg-chips" role="group" aria-label="Situação"><button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">Atrasadas <b>2</b></button><button type="button" aria-pressed="false">Próximos 7 dias <b>1</b></button><button type="button" aria-pressed="false">Em dia <b>9</b></button><button type="button" aria-pressed="false">Comprovantes <b>1</b></button></div>
+  <div class="sg-clis">
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">BC</span><span><b>Beatriz Campos</b><small>Crediário · cliente desde 2023</small><span class="sg-etq info">Comprovante</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>R$ 186,40</dd></div><div><dt>Vencimento</dt><dd>23/12/2026<small>vence hoje</small></dd></div><div><dt>Plano</dt><dd>Crediário</dd></div></dl>
+      <div class="sg-cli-acoes"><a class="sg-bt cheio" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">HT</span><span><b>Helena Torres</b><small>Crediário · cliente desde 2024</small><span class="sg-etq erro">Em atraso</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>R$ 480</dd></div><div><dt>Vencimento</dt><dd>20/12/2026<small>venceu há 3 dias</small></dd></div><div><dt>Plano</dt><dd>Crediário</dd></div></dl>
+      <p class="sg-cli-aviso">Sem WhatsApp cadastrado. Você escolhe o contato ao cobrar.</p><div class="sg-cli-acoes"><a class="sg-bt cheio" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">RL</span><span><b>Rafael Lima</b><small>Crediário · cliente desde 2025</small><span class="sg-etq erro">Em atraso</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>R$ 320</dd></div><div><dt>Vencimento</dt><dd>21/12/2026<small>venceu há 2 dias</small></dd></div><div><dt>Plano</dt><dd>Crediário</dd></div></dl>
+      <div class="sg-cli-acoes"><a class="sg-bt cheio" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">LP</span><span><b>Lívia Prado</b><small>Crediário · cliente desde 2026</small><span class="sg-etq alerta">Vence em breve</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>R$ 280</dd></div><div><dt>Vencimento</dt><dd>30/12/2026<small>vence em 7 dias</small></dd></div><div><dt>Plano</dt><dd>Crediário</dd></div></dl>
+      <div class="sg-cli-acoes"><a class="sg-bt contorno" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">OR</span><span><b>Otávio Reis</b><small>À vista · cliente desde 2022</small><span class="sg-etq ok">Em dia</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>—</dd></div><div><dt>Vencimento</dt><dd>sem parcela</dd></div><div><dt>Plano</dt><dd>À vista</dd></div></dl>
+      <div class="sg-cli-acoes"><a class="sg-bt contorno" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+    <article class="sg-cli"><div class="sg-cli-top"><span class="sg-avt">CM</span><span><b>Clara Mendes</b><small>Crediário · cliente desde 2024</small><span class="sg-etq ok">Em dia</span></span></div>
+      <dl class="sg-cli-info"><div><dt>Valor</dt><dd>R$ 420</dd></div><div><dt>Vencimento</dt><dd>04/01/2027<small>vence em 12 dias</small></dd></div><div><dt>Plano</dt><dd>Crediário</dd></div></dl>
+      <div class="sg-cli-acoes"><a class="sg-bt contorno" href="#"><span data-icone="message-circle"></span> Cobrar</a><a class="sg-bt contorno" href="#"><span data-icone="receipt-text"></span> Ficha</a><a class="sg-bt neutro" href="formulario.html">Abrir</a></div></article>
+  </div>
+</div></main>
 <p class="selo" style="margin:0 0 24px">Tela de exemplo do estilo Signature. Negócio, pessoas e números fictícios.</p>
 </body>
 </html>
